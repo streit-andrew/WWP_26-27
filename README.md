@@ -13,8 +13,8 @@ and review schematic and PCB differences with kicadiff.
    `https://github.com/streit-andrew/WWP_26-27`.
 3. Keep the clone in an ordinary local folder outside OneDrive, Dropbox, or
    another live file-sync folder. GitHub Desktop handles synchronization.
-4. Add the complete KiCad project to `hardware/main-board/`. Open its
-   `.kicad_pro` file from this clone when working.
+4. Open `hardware/main-board/WT-2027.kicad_pro` from this clone. The supplied
+   Windtunnel-2027 design is included as the first test project.
 5. Keep custom symbol/footprint libraries and required models in the repo.
    Use project-relative paths (`${KIPRJMOD}` where appropriate), so a teammate
    can open the design without your personal library folders.
@@ -62,11 +62,11 @@ using kicadiff 0.2.0 and KiCad 10. It renders the project in
 report. It uses read-only repository access. It does not post PR comments,
 edit PR descriptions, or commit generated images into the repository.
 
-Because this repo starts without a circuit, the workflow reports a successful
-setup message until actual `.kicad_sch` or `.kicad_pcb` files are added at that
-path. The first real board PR must be checked to confirm rendering works with
-the team's libraries and models. A successful render is not an ERC/DRC pass;
-those checks remain part of the review checklist.
+The supplied Windtunnel-2027 schematic, PCB, custom libraries, and individual
+3D models are included as the first test project. Its introduction is compared
+against a base with no board, so the first report shows newly added content.
+Subsequent board edits can show before/after differences. A successful render
+is not an ERC/DRC pass; those checks remain part of the review checklist.
 
 If your project lives elsewhere, update the action's `path` and both
 `hashFiles` conditions. For multiple boards, add a separate action step per
