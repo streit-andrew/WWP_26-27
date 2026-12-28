@@ -19,12 +19,14 @@ jobs:
       - name: Check out repository and comparison history
         uses: actions/checkout@v6
         with:
+          ref: ${{ github.event.pull_request.head.sha }}
           fetch-depth: 0
           persist-credentials: false
 
       # Change this path when adding another board. Each project needs its
       # own action invocation and a unique artifact name/output directory.
       - name: Render main board comparison
+        id: diff
         if: ${{ hashFiles('hardware/main-board/*.kicad_pcb', 'hardware/main-board/*.kicad_sch') != '' }}
         uses: sksat/kicadiff@v0.2.0
         with:
@@ -33,13 +35,23 @@ jobs:
           install-kicadiff: '0.2.0'
           from-ref: ${{ github.event.pull_request.base.sha }}
           to-ref: ${{ github.event.pull_request.head.sha }}
-          job-summary: 'true'
+          job-summary: 'false'
           upload-artifact: 'true'
           artifact-name: main-board-diff-pr-${{ github.event.pull_request.number }}
           artifact-retention-days: '14'
           output-dir: kicadiff-output/main-board
           pr-comment: 'false'
           pr-description: 'false'
+
+      - name: Show hosted browser previews and review summary
+        if: ${{ steps.diff.outputs.output-dir != '' }}
+        shell: bash
+        env:
+          REPORT_DIR: ${{ steps.diff.outputs.output-dir }}
+          ARTIFACT_URL: ${{ steps.diff.outputs.artifact-url }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+          REPOSITORY: ${{ github.repository }}
+        run: bash .github/scripts/publish-kicad-preview.sh
 
       - name: Explain initial setup
         if: ${{ hashFiles('hardware/main-board/*.kicad_pcb', 'hardware/main-board/*.kicad_sch') == '' }}

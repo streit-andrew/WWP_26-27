@@ -3,6 +3,8 @@
 KiCad 10 team workspace: edit locally in KiCad, share changes through GitHub,
 and review schematic and PCB differences with kicadiff.
 
+[Preview the schematic and PCB in your browser](hardware/main-board/README.md#browser-previews).
+
 ## One-time setup
 
 1. The repository owner adds teammates through repository **Settings >
@@ -40,9 +42,10 @@ and review schematic and PCB differences with kicadiff.
 7. In the PR's **Checks**, open **KiCad visual review**. Download the
    `main-board-diff-pr-<number>` artifact from the associated Actions run for
    the full report and images. Extract the entire ZIP together; use a Markdown
-   preview for `kicadiff-report.md` or inspect the PNG files. The action also
-   attempts image previews in the run summary; use the artifact if these do
-   not display. Artifacts are retained for 14 days.
+   preview for `kicadiff-report.md` or inspect the PNG files. The Actions run
+   summary uses hosted PNG previews when the committed snapshots match the
+   newly rendered images. The project README also shows those snapshots;
+   refresh them after design changes. Artifacts are retained for 14 days.
 8. After approval, merge the PR. Everyone pulls the updated `main` before
    starting another change. Coordinate again before handing the PCB to the
    next editor.
@@ -59,8 +62,12 @@ accept both sets of text changes.
 The workflow runs on pull requests and compares the PR base and head commits
 using kicadiff 0.2.0 and KiCad 10. It renders the project in
 `hardware/main-board/`, publishes an Actions summary, and uploads the full
-report. It uses read-only repository access. It does not post PR comments,
-edit PR descriptions, or commit generated images into the repository.
+report. It uses read-only repository access. The committed PNGs in
+`assets/kicad-preview/` provide browser previews in the project README. The
+Actions summary displays them only when they match the newly rendered images;
+otherwise it asks the reviewer to use the current artifact. Fork pull requests
+use downloadable artifacts only. The workflow does not push commits, post
+comments, or edit PR descriptions.
 
 The supplied Windtunnel-2027 schematic, PCB, custom libraries, and individual
 3D models are included as the first test project. Its introduction is compared
