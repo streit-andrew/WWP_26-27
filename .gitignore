@@ -1,0 +1,21 @@
+# KiCad machine-specific state, edit locks, autosaves and backups
+*.kicad_prl
+*.lck
+*.kicad_sch.lck
+*.kicad_pcb.lck
+~*.lck
+_autosave-*
+*.bak
+*.bck
+*.sch-bak
+*.pcb-bak
+*-backups/
+
+# Generated visual review output
+/kicadiff-output/
+/.claude/preview/
+
+# Operating-system metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
