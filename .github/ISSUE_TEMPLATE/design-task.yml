@@ -1,0 +1,31 @@
+name: Design task
+description: Pick a task and coordinate who is editing.
+title: "[Design] "
+body:
+  - type: markdown
+    attributes:
+      value: "Assign yourself after creating this task. Check other open tasks before editing the PCB."
+  - type: dropdown
+    id: area
+    attributes:
+      label: What will you work on?
+      options:
+        - PCB layout
+        - Schematic
+        - Libraries or 3D models
+        - Documentation or review
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: What needs to change?
+      placeholder: "Example: Move the fan connector so the cable clears the mounting hole."
+    validations:
+      required: true
+  - type: textarea
+    id: coordination
+    attributes:
+      label: Editing plan
+      description: "For PCB work, say who has the board and agree on a handoff. For schematic work, name the sheet."
+      placeholder: "I'm editing the PCB. I'll post here when it is ready for review."

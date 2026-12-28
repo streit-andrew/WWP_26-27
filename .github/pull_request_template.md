@@ -1,17 +1,13 @@
-## What changed and why?
+## What changed?
 
-Describe the circuit or layout change, and link the related issue.
+Describe the change in a sentence or two. Link your task with `Closes #123`.
 
-## Review
+## Before review
 
-- [ ] I used the team's KiCad 10 version.
-- [ ] I coordinated with anyone editing the same board or schematic sheet.
-- [ ] I saved the project and reviewed the changed files in GitHub Desktop.
-- [ ] I included any custom symbols, footprints, and required models.
-- [ ] I ran ERC for schematic changes and DRC for PCB changes, or explained why they do not apply.
-- [ ] I listed any remaining ERC/DRC findings below.
-- [ ] I reviewed the KiCad visual review report, or explained why no report applies.
+- [ ] I coordinated with the other editors and saved the KiCad 10 project.
+- [ ] I checked ERC/DRC as appropriate and listed remaining findings below.
+- [ ] I reviewed the current visual report, or explained why it does not apply.
 
-## Findings and reviewer focus
+## Anything the reviewer should know?
 
-List known violations, test results, and any details the reviewer should inspect.
+List findings, test results, new library files, or details to inspect.

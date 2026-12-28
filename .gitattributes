@@ -10,6 +10,7 @@ sym-lib-table text eol=lf
 fp-lib-table text eol=lf
 *.yml text eol=lf
 *.sh text eol=lf
+*.cmd text eol=crlf
 *.md text eol=lf
 
 # Treat vendor 3D models as opaque assets; avoid huge text diffs or EOL edits.
