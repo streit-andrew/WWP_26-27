@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=Wind Tunnel Control
+Comment=Main wind tunnel operator interface
+Exec=/home/tunnel/wind-tunnel-ui/start.sh
+Terminal=false
+X-GNOME-Autostart-enabled=true

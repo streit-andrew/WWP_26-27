@@ -1,0 +1,9 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "Library") (type "KiCad") (uri "${KIPRJMOD}/Mod/Library.pretty") (options "") (descr ""))
+	(lib (name "Pcc") (type "KiCad") (uri "${KIPRJMOD}/Mod/Pcc.pretty") (options "") (descr ""))
+	(lib (name "Pcc") (type "KiCad") (uri "${KIPRJMOD}/Mod/Pcc.pretty") (options "") (descr ""))
+	(lib (name "Pcc") (type "KiCad") (uri "${KIPRJMOD}/Mod/Pcc.pretty") (options "") (descr ""))
+	(lib (name "Pcc") (type "KiCad") (uri "${KIPRJMOD}/Mod/Pcc.pretty") (options "") (descr ""))
+	(lib (name "Pcc") (type "KiCad") (uri "${KIPRJMOD}/Mod/Pcc.pretty") (options "") (descr ""))
+)
