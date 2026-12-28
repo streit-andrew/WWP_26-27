@@ -1,0 +1,46 @@
+name: KiCad visual review
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kicad-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  visual-review:
+    name: KiCad visual review
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository and comparison history
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # Change this path when adding another board. Each project needs its
+      # own action invocation and a unique artifact name/output directory.
+      - name: Render main board comparison
+        if: ${{ hashFiles('hardware/main-board/*.kicad_pcb', 'hardware/main-board/*.kicad_sch') != '' }}
+        uses: sksat/kicadiff@v0.2.0
+        with:
+          path: hardware/main-board
+          kicad-version: '10'
+          install-kicadiff: '0.2.0'
+          from-ref: ${{ github.event.pull_request.base.sha }}
+          to-ref: ${{ github.event.pull_request.head.sha }}
+          job-summary: 'true'
+          upload-artifact: 'true'
+          artifact-name: main-board-diff-pr-${{ github.event.pull_request.number }}
+          artifact-retention-days: '14'
+          output-dir: kicadiff-output/main-board
+          pr-comment: 'false'
+          pr-description: 'false'
+
+      - name: Explain initial setup
+        if: ${{ hashFiles('hardware/main-board/*.kicad_pcb', 'hardware/main-board/*.kicad_sch') == '' }}
+        run: echo 'No main-board KiCad files yet. Add the project under hardware/main-board/ to enable visual reports.' >> "$GITHUB_STEP_SUMMARY"

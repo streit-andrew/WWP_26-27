@@ -1,0 +1,97 @@
+# WWP 26-27
+
+KiCad 10 team workspace: edit locally in KiCad, share changes through GitHub,
+and review schematic and PCB differences with kicadiff.
+
+## One-time setup
+
+1. The repository owner adds teammates through repository **Settings >
+   Collaborators** (the access label can vary by account). Each teammate
+   accepts the invitation.
+2. Everyone installs the same KiCad 10 release and GitHub Desktop, signs in,
+   then uses **File > Clone repository > URL** with
+   `https://github.com/streit-andrew/WWP_26-27`.
+3. Keep the clone in an ordinary local folder outside OneDrive, Dropbox, or
+   another live file-sync folder. GitHub Desktop handles synchronization.
+4. Add the complete KiCad project to `hardware/main-board/`. Open its
+   `.kicad_pro` file from this clone when working.
+5. Keep custom symbol/footprint libraries and required models in the repo.
+   Use project-relative paths (`${KIPRJMOD}` where appropriate), so a teammate
+   can open the design without your personal library folders.
+6. Check that GitHub Actions is enabled and that repository/organization
+   policies permit the actions used in `.github/workflows/kicad-diff.yml`.
+
+## Everyday workflow with GitHub Desktop
+
+1. Agree on the task in a GitHub issue. Claim the PCB or schematic sheet you
+   will edit. Keep one active editor per PCB; split schematics into separate
+   hierarchical sheets when the circuit structure supports it.
+2. Save and close KiCad before switching branches. In GitHub Desktop, switch
+   to `main`, choose **Fetch origin**, then **Pull origin** if offered.
+3. Create a short-lived branch, for example `andrew/power-input`.
+4. Open the project in KiCad and make a focused change. Save it and run ERC
+   and/or DRC as applicable.
+5. Review GitHub Desktop's changed-file list. Include `.kicad_pro`,
+   `.kicad_sch`, `.kicad_pcb`, all subsheets and necessary library files.
+   Machine-local settings, locks and backups are ignored automatically.
+6. Commit with a clear message, **Publish branch** or **Push origin**, then
+   **Create Pull Request**. Fill in the checklist and request a teammate's
+   review.
+7. In the PR's **Checks**, open **KiCad visual review**. Download the
+   `main-board-diff-pr-<number>` artifact from the associated Actions run for
+   the full report and images. Extract the entire ZIP together; use a Markdown
+   preview for `kicadiff-report.md` or inspect the PNG files. The action also
+   attempts image previews in the run summary; use the artifact if these do
+   not display. Artifacts are retained for 14 days.
+8. After approval, merge the PR. Everyone pulls the updated `main` before
+   starting another change. Coordinate again before handing the PCB to the
+   next editor.
+
+Git and kicadiff do not provide simultaneous live editing or automatic safe
+merging of circuits. KiCad lock files are local and are ignored by Git, so
+they do not reserve a board across teammates' computers. If two branches
+change the same board and conflict, choose one person to reconcile the
+design in KiCad, then run checks and review the result again. Do not blindly
+accept both sets of text changes.
+
+## What the automation does
+
+The workflow runs on pull requests and compares the PR base and head commits
+using kicadiff 0.2.0 and KiCad 10. It renders the project in
+`hardware/main-board/`, publishes an Actions summary, and uploads the full
+report. It uses read-only repository access. It does not post PR comments,
+edit PR descriptions, or commit generated images into the repository.
+
+Because this repo starts without a circuit, the workflow reports a successful
+setup message until actual `.kicad_sch` or `.kicad_pcb` files are added at that
+path. The first real board PR must be checked to confirm rendering works with
+the team's libraries and models. A successful render is not an ERC/DRC pass;
+those checks remain part of the review checklist.
+
+If your project lives elsewhere, update the action's `path` and both
+`hashFiles` conditions. For multiple boards, add a separate action step per
+project with distinct output directories and artifact names. If deleting an
+entire project, review that removal manually; the existence condition skips
+rendering when there are no target schematic or board files.
+
+The workflow runs on every PR so a future required check does not stay
+pending merely because a path filter excluded a documentation change.
+Currently it renders the main board whenever that project exists, even on
+documentation-only PRs.
+
+## Repository owner settings
+
+Use a rule for `main` that requires pull requests and at least one teammate's
+approval, if the repository's GitHub plan supports it. Disable force pushes
+and branch deletion. After a successful real board run, consider requiring
+the **KiCad visual review** check. Do not treat it as electrical validation.
+Settings and collaborator invitations must be configured separately; the
+files in this setup do not change GitHub repository settings.
+
+## References
+
+- [kicadiff documentation](https://github.com/sksat/kicadiff)
+- [Pinned action inputs](https://github.com/sksat/kicadiff/blob/v0.2.0/action.yml)
+- [Clone with GitHub Desktop](https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop)
+- [Manage repository access](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/managing-teams-and-people-with-access-to-your-repository)
+- [Protected branch availability and settings](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches)

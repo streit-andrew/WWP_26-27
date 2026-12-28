@@ -1,0 +1,12 @@
+# Keep text files consistent between Windows and Linux.
+* text=auto
+*.kicad_pro text eol=lf
+*.kicad_sch text eol=lf
+*.kicad_pcb text eol=lf
+*.kicad_sym text eol=lf
+*.kicad_mod text eol=lf
+*.kicad_dru text eol=lf
+sym-lib-table text eol=lf
+fp-lib-table text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
